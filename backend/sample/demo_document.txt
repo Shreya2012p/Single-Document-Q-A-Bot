@@ -1,0 +1,7 @@
+DocuMind Demo Document
+
+RAG has two major phases: indexing and retrieval-generation. Indexing loads a source document, extracts text, divides it into chunks, creates embeddings and stores vectors in a vector database. Retrieval-generation embeds the question, searches for similar chunks and supplies evidence to a language model.
+
+Chunk overlap preserves context between adjacent chunks. Top-k retrieval controls how many candidate chunks are returned. A similarity threshold is heuristic and must be calibrated with known questions. RAG reduces unsupported answers but does not guarantee correctness. Source excerpts and safe fallback behavior help users inspect evidence.
+
+A single-agent design can expose one tool named search_uploaded_document. The agent validates a question, calls the tool and returns the result. n8n can receive a webhook, call a backend API and send the answer to Slack or Telegram when credentials are configured.
